@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>String Based Programs</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f1f5f9;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+header h1{
+    font-size:42px;
+}
+
+header h2{
+    margin-top:10px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+.main-layout{
+    display:flex;
+    gap:20px;
+    width:95%;
+    margin:20px auto;
+}
+
+.sidebar{
+    width:320px;
+    background:#0f172a;
+    border-radius:12px;
+    padding:20px;
+    height:90vh;
+    overflow-y:auto;
+    position:sticky;
+    top:10px;
+}
+
+.sidebar h2{
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+}
+
+.sidebar ul li a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#2563eb;
+}
+
+.content-area{
+    flex:1;
+}
+
+.home-btn{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:6px;
+    margin-bottom:20px;
+}
+
+.problem{
+    background:white;
+    margin-bottom:25px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.problem h2{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.section-title{
+    color:#0f172a;
+    margin-top:15px;
+    margin-bottom:10px;
+}
+
+pre{
+    background:#0b1437;
+    color:#f8fafc;
+    padding:15px;
+    border-radius:8px;
+    overflow:auto;
+    line-height:1.7;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Mother Theresa Institute of Engineering and Technology</h1>
+
+<h2>Career Development Cell (CDC)</h2>
+
+<br>
+
+<h2>String Based Programs</h2>
+
+<p>
+Problem Description | Algorithm | Pseudocode | Source Code | Output
+</p>
+
+</header>
+
+<div class="main-layout">
+
+<!-- LEFT SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Programs List</h2>
+
+<ul>
+
+<li><a href="#p1">1. Reverse String</a></li>
+<li><a href="#p2">2. Palindrome String</a></li>
+<li><a href="#p3">3. Vowels & Consonants</a></li>
+<li><a href="#p4">4. Word Count</a></li>
+<li><a href="#p5">5. Uppercase & Lowercase</a></li>
+<li><a href="#p6">6. Frequency of Characters</a></li>
+<li><a href="#p7">7. Remove Duplicates</a></li>
+<li><a href="#p8">8. Length Without len()</a></li>
+<li><a href="#p9">9. Check Anagrams</a></li>
+<li><a href="#p10">10. Non-Repeating Character</a></li>
+<li><a href="#p11">11. Replace Spaces</a></li>
+<li><a href="#p12">12. Reverse Each Word</a></li>
+<li><a href="#p13">13. Count Upper/Lower</a></li>
+<li><a href="#p14">14. Digits Only</a></li>
+<li><a href="#p15">15. Even Index Characters</a></li>
+<li><a href="#p16">16. One Character Difference</a></li>
+<li><a href="#p17">17. Most Frequent Character</a></li>
+<li><a href="#p18">18. Rotation Strings</a></li>
+<li><a href="#p19">19. Longest Word</a></li>
+<li><a href="#p20">20. Monotonic List</a></li>
+<li><a href="#p21">21. Maximum Difference</a></li>
+<li><a href="#p22">22. Permutations</a></li>
+<li><a href="#p23">23. Longest Substring</a></li>
+<li><a href="#p24">24. Longest Palindrome</a></li>
+<li><a href="#p25">25. Group Anagrams</a></li>
+
+</ul>
+
+</div>
+
+<!-- RIGHT CONTENT -->
+
+<div class="content-area">
+
+<a href="index.html" class="home-btn">
+🏠 Back to Dashboard
+</a>
+
+<!-- PROGRAM 1 -->
+
+<div class="problem" id="p1">
+
+<h2>1. Reverse a String</h2>
+
+<h3 class="section-title">Problem Description</h3>
+
+<pre>
+Write a program to reverse a given string.
+</pre>
+
+<h3 class="section-title">Algorithm</h3>
+
+<pre>
+1. Read string
+2. Traverse from last index to first
+3. Store characters in reverse order
+4. Print reversed string
+</pre>
+
+<h3 class="section-title">Pseudocode</h3>
+
+<pre>
+START
+INPUT string
+FOR i from last index to first
+    reverse = reverse + string[i]
+PRINT reverse
+STOP
+</pre>
+
+<h3 class="section-title">Python Source Code</h3>
+
+<pre>
+# Program to reverse string manually
+
+s = input("Enter string: ")
+
+reverse = ""
+
+# Traverse string in reverse order
+for i in range(len(s)-1, -1, -1):
+
+    reverse = reverse + s[i]
+
+print("Reversed String:", reverse)
+</pre>
+
+<h3 class="section-title">Output</h3>
+
+<pre>
+Enter string: python
+Reversed String: nohtyp
+</pre>
+
+</div>
+
+<!-- PROGRAM 2 -->
+
+<div class="problem" id="p2">
+
+<h2>2. Check Palindrome String</h2>
+
+<h3 class="section-title">Problem Description</h3>
+
+<pre>
+Check whether the string reads same
+forward and backward.
+</pre>
+
+<h3 class="section-title">Python Source Code</h3>
+
+<pre>
+# Program to check palindrome
+
+s = input("Enter string: ")
+
+reverse = ""
+
+for i in range(len(s)-1, -1, -1):
+
+    reverse = reverse + s[i]
+
+if s == reverse:
+
+    print("Palindrome")
+
+else:
+
+    print("Not Palindrome")
+</pre>
+
+</div>
+
+<!-- PROGRAM 3 -->
+
+<div class="problem" id="p3">
+
+<h2>3. Count Vowels and Consonants</h2>
+
+<pre>
+# Program to count vowels and consonants
+
+s = input("Enter string: ")
+
+vowels = 0
+consonants = 0
+
+for ch in s:
+
+    if ('a' <= ch <= 'z') or ('A' <= ch <= 'Z'):
+
+        if ch in 'aeiouAEIOU':
+
+            vowels += 1
+
+        else:
+
+            consonants += 1
+
+print("Vowels:", vowels)
+print("Consonants:", consonants)
+</pre>
+
+</div>
+
+<!-- PROGRAM 4 -->
+
+<div class="problem" id="p4">
+
+<h2>4. Count Number of Words</h2>
+
+<pre>
+# Program to count words
+
+s = input("Enter sentence: ")
+
+count = 1
+
+for ch in s:
+
+    if ch == ' ':
+
+        count += 1
+
+print("Word Count:", count)
+</pre>
+
+</div>
+
+<!-- PROGRAM 5 -->
+
+<div class="problem" id="p5">
+
+<h2>5. Convert Uppercase and Lowercase</h2>
+
+<pre>
+# Program to convert uppercase/lowercase
+
+s = input("Enter string: ")
+
+print("Uppercase:", s.upper())
+print("Lowercase:", s.lower())
+</pre>
+
+</div>
+
+<!-- PROGRAM 6 -->
+
+<div class="problem" id="p6">
+
+<h2>6. Frequency of Characters</h2>
+
+<pre>
+# Program to count frequency
+
+s = input("Enter string: ")
+
+visited = ""
+
+for ch in s:
+
+    if ch not in visited:
+
+        count = 0
+
+        for x in s:
+
+            if ch == x:
+
+                count += 1
+
+        print(ch, "=", count)
+
+        visited += ch
+</pre>
+
+</div>
+
+<!-- PROGRAM 7 -->
+
+<div class="problem" id="p7">
+
+<h2>7. Remove Duplicate Characters</h2>
+
+<pre>
+# Remove duplicate characters
+
+s = input("Enter string: ")
+
+result = ""
+
+for ch in s:
+
+    if ch not in result:
+
+        result += ch
+
+print(result)
+</pre>
+
+</div>
+
+<!-- PROGRAM 8 -->
+
+<div class="problem" id="p8">
+
+<h2>8. Find Length Without len()</h2>
+
+<pre>
+# Find string length manually
+
+s = input("Enter string: ")
+
+count = 0
+
+for ch in s:
+
+    count += 1
+
+print("Length:", count)
+</pre>
+
+</div>
+
+<!-- PROGRAM 9 -->
+
+<div class="problem" id="p9">
+
+<h2>9. Check Anagrams</h2>
+
+<pre>
+# Program to check anagrams
+
+s1 = input("Enter first string: ")
+s2 = input("Enter second string: ")
+
+if sorted(s1) == sorted(s2):
+
+    print("Anagram")
+
+else:
+
+    print("Not Anagram")
+</pre>
+
+</div>
+
+<!-- PROGRAM 10 -->
+
+<div class="problem" id="p10">
+
+<h2>10. First Non-Repeating Character</h2>
+
+<pre>
+# Find first non-repeating character
+
+s = input("Enter string: ")
+
+for ch in s:
+
+    if s.count(ch) == 1:
+
+        print(ch)
+
+        break
+</pre>
+
+</div>
+
+<!-- PROGRAM 11 -->
+
+<div class="problem" id="p11">
+
+<h2>11. Replace Spaces with Hyphen</h2>
+
+<pre>
+# Replace spaces
+
+s=input("Enter sentence: ")
+
+print(s.replace(' ','-'))
+</pre>
+
+</div>
+
+<!-- PROGRAM 12 -->
+
+<div class="problem" id="p12">
+
+<h2>12. Reverse Each Word</h2>
+
+<pre>
+# Reverse each word
+
+s=input("Enter sentence: ")
+
+words=s.split()
+
+for w in words:
+
+    print(w[::-1],end=' ')
+</pre>
+
+</div>
+
+<!-- PROGRAM 13 -->
+
+<div class="problem" id="p13">
+
+<h2>13. Count Uppercase and Lowercase</h2>
+
+<pre>
+# Count upper/lowercase letters
+
+s=input("Enter string: ")
+
+u=0
+l=0
+
+for ch in s:
+
+    if ch.isupper():
+
+        u+=1
+
+    elif ch.islower():
+
+        l+=1
+
+print("Uppercase:",u)
+print("Lowercase:",l)
+</pre>
+
+</div>
+
+<!-- PROGRAM 14 -->
+
+<div class="problem" id="p14">
+
+<h2>14. Check Digits Only</h2>
+
+<pre>
+# Check digits only
+
+s=input("Enter string: ")
+
+if s.isdigit():
+
+    print("Contains only digits")
+
+else:
+
+    print("Not only digits")
+</pre>
+
+</div>
+
+<!-- PROGRAM 15 -->
+
+<div class="problem" id="p15">
+
+<h2>15. Print Even Index Characters</h2>
+
+<pre>
+# Print even index characters
+
+s=input("Enter string: ")
+
+for i in range(0,len(s),2):
+
+    print(s[i],end=' ')
+</pre>
+
+</div>
+
+<!-- PROGRAM 16 -->
+
+<div class="problem" id="p16">
+
+<h2>16. Strings Differ by One Character</h2>
+
+<pre>
+# Check one character difference
+
+s1=input("Enter first string: ")
+s2=input("Enter second string: ")
+
+count=0
+
+for i in range(len(s1)):
+
+    if s1[i]!=s2[i]:
+
+        count+=1
+
+if count==1:
+
+    print("Differ by one character")
+
+else:
+
+    print("No")
+</pre>
+
+</div>
+
+<!-- PROGRAM 17 -->
+
+<div class="problem" id="p17">
+
+<h2>17. Most Frequent Character</h2>
+
+<pre>
+# Find most frequent character
+
+s=input("Enter string: ")
+
+max_char=''
+max_count=0
+
+for ch in s:
+
+    count=s.count(ch)
+
+    if count>max_count:
+
+        max_count=count
+        max_char=ch
+
+print(max_char)
+</pre>
+
+</div>
+
+<!-- PROGRAM 18 -->
+
+<div class="problem" id="p18">
+
+<h2>18. Check Rotation Strings</h2>
+
+<pre>
+# Check rotation strings
+
+s1=input("Enter first string: ")
+s2=input("Enter second string: ")
+
+if s2 in (s1+s1):
+
+    print("Rotation")
+
+else:
+
+    print("Not Rotation")
+</pre>
+
+</div>
+
+<!-- PROGRAM 19 -->
+
+<div class="problem" id="p19">
+
+<h2>19. Find Longest Word</h2>
+
+<pre>
+# Find longest word
+
+s=input("Enter sentence: ")
+
+words=s.split()
+
+longest=''
+
+for w in words:
+
+    if len(w)>len(longest):
+
+        longest=w
+
+print(longest)
+</pre>
+
+</div>
+
+<!-- PROGRAM 20 -->
+
+<div class="problem" id="p20">
+
+<h2>20. Check Monotonic List</h2>
+
+<pre>
+# Check monotonic list
+
+lst=[1,2,3,4,5]
+
+inc=True
+dec=True
+
+for i in range(len(lst)-1):
+
+    if lst[i]>lst[i+1]:
+
+        inc=False
+
+    if lst[i]<lst[i+1]:
+
+        dec=False
+
+if inc or dec:
+
+    print("Monotonic")
+
+else:
+
+    print("Not Monotonic")
+</pre>
+
+</div>
+
+<!-- PROGRAM 21 -->
+
+<div class="problem" id="p21">
+
+<h2>21. Pair with Maximum Difference</h2>
+
+<pre>
+# Pair with maximum difference
+
+lst=[2,5,10,1,15]
+
+max_diff=0
+
+for i in range(len(lst)):
+
+    for j in range(len(lst)):
+
+        diff=abs(lst[i]-lst[j])
+
+        if diff>max_diff:
+
+            max_diff=diff
+
+print(max_diff)
+</pre>
+
+</div>
+
+<!-- PROGRAM 22 -->
+
+<div class="problem" id="p22">
+
+<h2>22. Generate Permutations</h2>
+
+<pre>
+# Generate permutations
+
+from itertools import permutations
+
+s=input("Enter string: ")
+
+perm=permutations(s)
+
+for p in perm:
+
+    print(''.join(p))
+</pre>
+
+</div>
+
+<!-- PROGRAM 23 -->
+
+<div class="problem" id="p23">
+
+<h2>23. Longest Substring Without Repeating Characters</h2>
+
+<pre>
+# Longest substring
+
+s=input("Enter string: ")
+
+result=''
+
+for i in range(len(s)):
+
+    temp=''
+
+    for j in range(i,len(s)):
+
+        if s[j] not in temp:
+
+            temp+=s[j]
+
+        else:
+
+            break
+
+    if len(temp)>len(result):
+
+        result=temp
+
+print(result)
+</pre>
+
+</div>
+
+<!-- PROGRAM 24 -->
+
+<div class="problem" id="p24">
+
+<h2>24. Longest Palindrome Substring</h2>
+
+<pre>
+# Longest palindrome substring
+
+s=input("Enter string: ")
+
+longest=''
+
+for i in range(len(s)):
+
+    for j in range(i+1,len(s)+1):
+
+        sub=s[i:j]
+
+        if sub==sub[::-1]:
+
+            if len(sub)>len(longest):
+
+                longest=sub
+
+print(longest)
+</pre>
+
+</div>
+
+<!-- PROGRAM 25 -->
+
+<div class="problem" id="p25">
+
+<h2>25. Group Anagrams</h2>
+
+<pre>
+# Group anagrams
+
+words=["eat","tea","tan","ate","nat","bat"]
+
+groups={}
+
+for word in words:
+
+    key=''.join(sorted(word))
+
+    if key not in groups:
+
+        groups[key]=[]
+
+    groups[key].append(word)
+
+print(groups)
+</pre>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 String Based Programs |
+Career Development Cell (CDC)
+
+</footer>
+
+</body>
+</html>

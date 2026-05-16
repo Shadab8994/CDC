@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python FAQ Interview Questions</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.topbar{
+    background:#0f172a;
+    padding:15px 20px;
+    margin-bottom:20px;
+    border-radius:8px;
+}
+
+.home-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#1d4ed8;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0f172a;
+}
+
+.faq{
+    background:#fff;
+    margin-bottom:15px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question{
+    background:#f59e0b;
+    color:white;
+    padding:18px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.question:hover{
+    background:#d97706;
+}
+
+.answer{
+    display:none;
+    padding:18px;
+    line-height:1.7;
+    color:#333;
+    border-top:1px solid #ddd;
+}
+
+code{
+    display:block;
+    background:#111827;
+    color:#22c55e;
+    padding:10px;
+    border-radius:6px;
+    margin-top:10px;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#e5e7eb;
+}
+
+@media(max-width:768px){
+    .question{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+</div>
+
+<div class="container">
+<h1>Python FAQ Interview Questions</h1>
+<div id="faq-container"></div>
+</div>
+
+<script>
+const faqs = [
+{
+q:"1. What is Python?",
+a:"Python is a high-level, interpreted, object-oriented programming language."
+},
+{
+q:"2. Features of Python",
+a:"Easy syntax, interpreted, portable, object-oriented, open-source, and dynamically typed."
+},
+{
+q:"3. Why Python is Popular?",
+a:"Python is simple, readable, and widely used in web development, AI, automation, and data science."
+},
+{
+q:"4. What is Interpreter in Python?",
+a:"Interpreter executes Python code line by line."
+},
+{
+q:"5. Difference between Compiler and Interpreter",
+a:`
+<table>
+<tr><th>Compiler</th><th>Interpreter</th></tr>
+<tr><td>Translates whole program</td><td>Translates line by line</td></tr>
+<tr><td>Faster execution</td><td>Slower execution</td></tr>
+</table>`
+},
+{
+q:"6. What are Variables in Python?",
+a:`Variables store data values.<code>
+x = 10
+name = 'Murali'
+</code>`
+},
+{
+q:"7. Data Types in Python",
+a:`int, float, str, list, tuple, set, dictionary, boolean.`
+},
+{
+q:"8. Difference between List and Tuple",
+a:`
+<table>
+<tr><th>List</th><th>Tuple</th></tr>
+<tr><td>Mutable</td><td>Immutable</td></tr>
+<tr><td>[]</td><td>()</td></tr>
+</table>`
+},
+{
+q:"9. What is Dictionary?",
+a:`Dictionary stores key-value pairs.<code>
+student = {'name':'Murali', 'age':25}
+</code>`
+},
+{
+q:"10. What is Set in Python?",
+a:"Set stores unique unordered values."
+},
+{
+q:"11. What are Operators in Python?",
+a:"Arithmetic, relational, logical, assignment, membership, and bitwise operators."
+},
+{
+q:"12. What is Conditional Statement?",
+a:`if, elif, else are conditional statements.<code>
+if x > 10:
+   print('Greater')
+</code>`
+},
+{
+q:"13. Loops in Python",
+a:"for loop and while loop are used for repetition."
+},
+{
+q:"14. for Loop Example",
+a:`<code>
+for i in range(5):
+   print(i)
+</code>`
+},
+{
+q:"15. while Loop Example",
+a:`<code>
+i = 1
+while i <= 5:
+   print(i)
+   i += 1
+</code>`
+},
+{
+q:"16. What is Function in Python?",
+a:"Function is a reusable block of code."
+},
+{
+q:"17. Function Example",
+a:`<code>
+def add(a,b):
+   return a+b
+</code>`
+},
+{
+q:"18. What is Recursion?",
+a:"A function calling itself is called recursion."
+},
+{
+q:"19. What is Lambda Function?",
+a:`Anonymous function using lambda keyword.<code>
+square = lambda x: x*x
+</code>`
+},
+{
+q:"20. What is OOP in Python?",
+a:"OOP stands for Object-Oriented Programming using classes and objects."
+},
+{
+q:"21. What is Class and Object?",
+a:`<code>
+class Student:
+   pass
+
+s = Student()
+</code>`
+},
+{
+q:"22. OOP Concepts in Python",
+a:"Encapsulation, inheritance, polymorphism, and abstraction."
+},
+{
+q:"23. What is Inheritance?",
+a:"Inheritance allows one class to acquire properties of another class."
+},
+{
+q:"24. What is Exception Handling?",
+a:`Used to handle runtime errors.<code>
+try:
+   x = 10/0
+except:
+   print('Error')
+</code>`
+},
+{
+q:"25. File Handling in Python",
+a:`Python can read and write files.<code>
+f = open('data.txt','r')
+</code>`
+},
+{
+q:"26. What is Module in Python?",
+a:"Module is a Python file containing functions and variables."
+},
+{
+q:"27. What is Package in Python?",
+a:"Package is a collection of Python modules."
+},
+{
+q:"28. Advantages of Python",
+a:"Simple syntax, cross-platform, huge libraries, and rapid development."
+},
+{
+q:"29. Disadvantages of Python",
+a:"Slower execution speed and higher memory usage compared to compiled languages."
+},
+{
+q:"30. One-Line Definition of Python",
+a:"Python is a high-level interpreted programming language known for simplicity and readability."
+}
+];
+
+const container = document.getElementById('faq-container');
+
+faqs.forEach((faq) => {
+    const faqDiv = document.createElement('div');
+    faqDiv.classList.add('faq');
+
+    faqDiv.innerHTML = `
+        <div class="question">${faq.q}</div>
+        <div class="answer">${faq.a}</div>
+    `;
+
+    container.appendChild(faqDiv);
+});
+
+const questions = document.querySelectorAll('.question');
+
+questions.forEach((question) => {
+    question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+
+        if(answer.style.display === 'block'){
+            answer.style.display = 'none';
+        }
+        else{
+            answer.style.display = 'block';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

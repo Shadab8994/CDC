@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML5 FAQ Interview Questions</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.topbar{
+    background:#0f172a;
+    padding:15px 20px;
+    margin-bottom:20px;
+    border-radius:8px;
+}
+
+.home-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#1d4ed8;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0f172a;
+}
+
+.faq{
+    background:#fff;
+    margin-bottom:15px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question{
+    background:#ea580c;
+    color:white;
+    padding:18px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.question:hover{
+    background:#c2410c;
+}
+
+.answer{
+    display:none;
+    padding:18px;
+    line-height:1.7;
+    color:#333;
+    border-top:1px solid #ddd;
+}
+
+code{
+    display:block;
+    background:#111827;
+    color:#22c55e;
+    padding:10px;
+    border-radius:6px;
+    margin-top:10px;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#e5e7eb;
+}
+
+@media(max-width:768px){
+    .question{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+</div>
+
+<div class="container">
+<h1>HTML5 FAQ Interview Questions</h1>
+<div id="faq-container"></div>
+</div>
+
+<script>
+const faqs = [
+{q:"1. What is HTML5?",a:"HTML5 is the latest version of HTML used for structuring web pages."},
+{q:"2. Features of HTML5",a:"Semantic tags, multimedia support, canvas, local storage, geolocation, and responsive support."},
+{q:"3. What are Semantic Tags?",a:"Semantic tags clearly describe webpage content meaning."},
+{q:"4. Examples of Semantic Tags",a:`<code>&lt;header&gt; &lt;footer&gt; &lt;article&gt; &lt;section&gt;</code>`},
+{q:"5. What is DOCTYPE in HTML5?",a:`<code>&lt;!DOCTYPE html&gt;</code>`},
+{q:"6. Difference between HTML and HTML5",a:`HTML5 supports multimedia, semantic tags, local storage, and APIs.`},
+{q:"7. What is Meta Tag?",a:`Meta tags provide webpage information.<code>&lt;meta charset='UTF-8'&gt;</code>`},
+{q:"8. What is Anchor Tag?",a:`Anchor tag creates hyperlinks.<code>&lt;a href='home.html'&gt;Home&lt;/a&gt;</code>`},
+{q:"9. What is Image Tag?",a:`Used to display images.<code>&lt;img src='a.jpg'&gt;</code>`},
+{q:"10. What is List in HTML?",a:"Lists display grouped items."},
+{q:"11. Types of Lists",a:`Ordered List, Unordered List, Definition List.`},
+{q:"12. Ordered List Example",a:`<code>&lt;ol&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ol&gt;</code>`},
+{q:"13. Unordered List Example",a:`<code>&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code>`},
+{q:"14. What is Table Tag?",a:"Table tag displays tabular data."},
+{q:"15. Basic Table Example",a:`<code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;Data&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code>`},
+{q:"16. What is Form in HTML5?",a:"Forms collect user input."},
+{q:"17. Common Form Elements",a:`Input, textarea, select, button.`},
+{q:"18. New Input Types in HTML5",a:`email, date, number, range, color.`},
+{q:"19. What is Placeholder Attribute?",a:`Displays hint text inside input.<code>&lt;input placeholder='Enter Name'&gt;</code>`},
+{q:"20. What is Required Attribute?",a:"Makes form field mandatory."},
+{q:"21. What is Audio Tag?",a:`<code>&lt;audio controls&gt;&lt;/audio&gt;</code>`},
+{q:"22. What is Video Tag?",a:`<code>&lt;video controls&gt;&lt;/video&gt;</code>`},
+{q:"23. What is Canvas in HTML5?",a:"Canvas is used for drawing graphics using JavaScript."},
+{q:"24. What is SVG?",a:"SVG is used for scalable vector graphics."},
+{q:"25. What is Local Storage?",a:"Local storage stores data in browser permanently."},
+{q:"26. What is Session Storage?",a:"Session storage stores data temporarily for browser session."},
+{q:"27. Difference between Local Storage and Session Storage",a:`
+<table>
+<tr><th>Local Storage</th><th>Session Storage</th></tr>
+<tr><td>Permanent</td><td>Temporary</td></tr>
+</table>`},
+{q:"28. What is Geolocation API?",a:"Geolocation API detects user location."},
+{q:"29. What is Drag and Drop API?",a:"Allows dragging elements on webpage."},
+{q:"30. What is Responsive Design?",a:"Responsive design adapts webpage to different devices."},
+{q:"31. What is iframe?",a:`Embeds another webpage.<code>&lt;iframe src='page.html'&gt;&lt;/iframe&gt;</code>`},
+{q:"32. What is Div Tag?",a:"Div is a container element."},
+{q:"33. What is Span Tag?",a:"Span is inline container element."},
+{q:"34. Difference between Div and Span",a:`
+<table>
+<tr><th>Div</th><th>Span</th></tr>
+<tr><td>Block element</td><td>Inline element</td></tr>
+</table>`},
+{q:"35. What is Block Element?",a:"Block element occupies full width."},
+{q:"36. What is Inline Element?",a:"Inline element occupies required width only."},
+{q:"37. What is Class Attribute?",a:`Used to group elements.<code>class='demo'</code>`},
+{q:"38. What is ID Attribute?",a:`Used for unique identification.<code>id='header'</code>`},
+{q:"39. Difference between Class and ID",a:`
+<table>
+<tr><th>Class</th><th>ID</th></tr>
+<tr><td>Reusable</td><td>Unique</td></tr>
+</table>`},
+{q:"40. What is HTML Entity?",a:`Entities display reserved characters.<code>&amp;lt; &amp;gt;</code>`},
+{q:"41. What is Comment Tag?",a:`<code>&lt;!-- Comment --&gt;</code>`},
+{q:"42. What is SEO in HTML5?",a:"SEO improves website visibility in search engines."},
+{q:"43. Why Semantic Tags are Important?",a:"They improve SEO and readability."},
+{q:"44. What is Accessibility in HTML5?",a:"Accessibility improves usability for disabled users."},
+{q:"45. What is Alt Attribute?",a:`Alt text describes images.<code>&lt;img alt='image'&gt;</code>`},
+{q:"46. Advantages of HTML5",a:"Simple syntax, multimedia support, APIs, semantic tags."},
+{q:"47. Disadvantages of HTML5",a:"Browser compatibility issues in older browsers."},
+{q:"48. HTML5 Page Structure",a:`<code>
+&lt;header&gt;
+&lt;nav&gt;
+&lt;section&gt;
+&lt;footer&gt;
+</code>`},
+{q:"49. HTML5 APIs",a:"Geolocation API, Drag & Drop API, Web Storage API."},
+{q:"50. One-Line Definition of HTML5",a:"HTML5 is the latest markup language used for creating modern and interactive web pages."}
+];
+
+const container = document.getElementById('faq-container');
+
+faqs.forEach((faq) => {
+    const faqDiv = document.createElement('div');
+    faqDiv.classList.add('faq');
+
+    faqDiv.innerHTML = `
+        <div class="question">${faq.q}</div>
+        <div class="answer">${faq.a}</div>
+    `;
+
+    container.appendChild(faqDiv);
+});
+
+const questions = document.querySelectorAll('.question');
+
+questions.forEach((question) => {
+    question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+
+        if(answer.style.display === 'block'){
+            answer.style.display = 'none';
+        }
+        else{
+            answer.style.display = 'block';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

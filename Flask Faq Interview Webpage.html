@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flask FAQ Interview Questions</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.topbar{
+    background:#0f172a;
+    padding:15px 20px;
+    margin-bottom:20px;
+    border-radius:8px;
+}
+
+.home-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#1d4ed8;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0f172a;
+}
+
+.faq{
+    background:#fff;
+    margin-bottom:15px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question{
+    background:#10b981;
+    color:white;
+    padding:18px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.question:hover{
+    background:#059669;
+}
+
+.answer{
+    display:none;
+    padding:18px;
+    line-height:1.7;
+    color:#333;
+    border-top:1px solid #ddd;
+}
+
+code{
+    display:block;
+    background:#111827;
+    color:#22c55e;
+    padding:10px;
+    border-radius:6px;
+    margin-top:10px;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#e5e7eb;
+}
+
+@media(max-width:768px){
+    .question{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+</div>
+
+<div class="container">
+<h1>Flask FAQ Interview Questions</h1>
+<div id="faq-container"></div>
+</div>
+
+<script>
+const faqs = [
+{
+q:"1. What is Flask?",
+a:"Flask is a lightweight Python web framework used for developing web applications."
+},
+{
+q:"2. Why Flask is Popular?",
+a:"Flask is simple, flexible, lightweight, and easy to learn."
+},
+{
+q:"3. Who Developed Flask?",
+a:"Flask was developed by Armin Ronacher."
+},
+{
+q:"4. What type of framework is Flask?",
+a:"Flask is a micro web framework in Python."
+},
+{
+q:"5. Difference between Flask and Django",
+a:`
+<table>
+<tr><th>Flask</th><th>Django</th></tr>
+<tr><td>Lightweight</td><td>Heavy framework</td></tr>
+<tr><td>Flexible</td><td>Built-in features</td></tr>
+<tr><td>Micro framework</td><td>Full-stack framework</td></tr>
+</table>`
+},
+{
+q:"6. How to Install Flask?",
+a:`<code>
+pip install flask
+</code>`
+},
+{
+q:"7. Simple Flask Application",
+a:`<code>
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return 'Hello Flask'
+
+app.run()
+</code>`
+},
+{
+q:"8. What is app.route()?",
+a:"app.route() maps URL paths to Python functions."
+},
+{
+q:"9. What is __name__ in Flask?",
+a:"__name__ helps Flask identify the application location."
+},
+{
+q:"10. How to Run Flask Application?",
+a:`<code>
+python app.py
+</code>`
+},
+{
+q:"11. What is Jinja2 in Flask?",
+a:"Jinja2 is the default template engine used in Flask."
+},
+{
+q:"12. What are Templates in Flask?",
+a:"Templates are HTML pages used to display dynamic content."
+},
+{
+q:"13. render_template() Example",
+a:`<code>
+from flask import render_template
+
+return render_template('home.html')
+</code>`
+},
+{
+q:"14. What is Request Object in Flask?",
+a:"Request object handles client request data."
+},
+{
+q:"15. What is Response in Flask?",
+a:"Response is the data returned from server to browser."
+},
+{
+q:"16. HTTP Methods in Flask",
+a:`GET, POST, PUT, DELETE methods are supported in Flask.`
+},
+{
+q:"17. GET Method Example",
+a:`<code>
+@app.route('/home', methods=['GET'])
+</code>`
+},
+{
+q:"18. POST Method Example",
+a:`<code>
+@app.route('/login', methods=['POST'])
+</code>`
+},
+{
+q:"19. What is Flask Form Handling?",
+a:"Flask handles forms using request.form object."
+},
+{
+q:"20. Form Data Example",
+a:`<code>
+name = request.form['username']
+</code>`
+},
+{
+q:"21. What is Session in Flask?",
+a:"Session stores user-specific data between requests."
+},
+{
+q:"22. What is Flask Blueprint?",
+a:"Blueprint helps organize Flask applications into modules."
+},
+{
+q:"23. What is Flask REST API?",
+a:"Flask can create REST APIs for frontend-backend communication."
+},
+{
+q:"24. Flask Database Integration",
+a:"Flask supports SQLite, MySQL, PostgreSQL, and MongoDB databases."
+},
+{
+q:"25. What is SQLAlchemy?",
+a:"SQLAlchemy is an ORM library used with Flask databases."
+},
+{
+q:"26. Advantages of Flask",
+a:"Simple, lightweight, flexible, scalable, and easy for beginners."
+},
+{
+q:"27. Disadvantages of Flask",
+a:"Less built-in features and requires external libraries for large applications."
+},
+{
+q:"28. Flask Project Structure",
+a:`<code>
+project/
+ ├── app.py
+ ├── templates/
+ ├── static/
+</code>`
+},
+{
+q:"29. Flask Request Flow",
+a:`Browser → Route → Function → Template → Response`
+},
+{
+q:"30. One-Line Definition of Flask",
+a:"Flask is a lightweight Python web framework used for rapid and flexible web development."
+}
+];
+
+const container = document.getElementById('faq-container');
+
+faqs.forEach((faq) => {
+    const faqDiv = document.createElement('div');
+    faqDiv.classList.add('faq');
+
+    faqDiv.innerHTML = `
+        <div class="question">${faq.q}</div>
+        <div class="answer">${faq.a}</div>
+    `;
+
+    container.appendChild(faqDiv);
+});
+
+const questions = document.querySelectorAll('.question');
+
+questions.forEach((question) => {
+    question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+
+        if(answer.style.display === 'block'){
+            answer.style.display = 'none';
+        }
+        else{
+            answer.style.display = 'block';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

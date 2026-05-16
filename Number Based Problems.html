@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Number Based Programs</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f1f5f9;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+header h1{
+    font-size:40px;
+}
+
+header h2{
+    margin-top:10px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+.main-layout{
+    display:flex;
+    width:95%;
+    margin:20px auto;
+    gap:20px;
+}
+
+.sidebar{
+    width:320px;
+    background:#0f172a;
+    padding:20px;
+    border-radius:12px;
+    height:90vh;
+    overflow-y:auto;
+    position:sticky;
+    top:10px;
+}
+
+.sidebar h2{
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+}
+
+.sidebar ul li a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#2563eb;
+}
+
+.content{
+    flex:1;
+}
+
+.problem{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.problem h2{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.section-title{
+    margin-top:15px;
+    margin-bottom:10px;
+    color:#0f172a;
+}
+
+pre{
+    background:#0b1437;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    overflow:auto;
+    line-height:1.7;
+}
+
+.home-btn{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:6px;
+    margin-bottom:20px;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Mother Theresa Institute of Engineering and Technology</h1>
+
+<h2>Career Development Cell (CDC)</h2>
+
+<br>
+
+<h2>Number Based Programs</h2>
+
+<p>
+Problem Description | Algorithm | Pseudocode | Source Code | Output
+</p>
+
+</header>
+
+<div class="main-layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Programs List</h2>
+
+<ul>
+
+<li><a href="#p1">1. Reverse Number</a></li>
+<li><a href="#p2">2. Palindrome Number</a></li>
+<li><a href="#p3">3. Sum of Digits</a></li>
+<li><a href="#p4">4. Product of Digits</a></li>
+<li><a href="#p5">5. Prime Number</a></li>
+<li><a href="#p6">6. Prime Numbers 1 to N</a></li>
+<li><a href="#p7">7. Fibonacci Series</a></li>
+<li><a href="#p8">8. Largest Digit</a></li>
+<li><a href="#p9">9. Smallest Digit</a></li>
+<li><a href="#p10">10. Armstrong Number</a></li>
+<li><a href="#p11">11. Count Digits</a></li>
+<li><a href="#p12">12. Factorial</a></li>
+<li><a href="#p13">13. Perfect Number</a></li>
+<li><a href="#p14">14. Sum of N Natural Numbers</a></li>
+<li><a href="#p15">15. Even or Odd</a></li>
+<li><a href="#p16">16. Second Largest Number</a></li>
+<li><a href="#p17">17. Armstrong Numbers in Range</a></li>
+<li><a href="#p18">18. Missing Number</a></li>
+<li><a href="#p19">19. Next Greater Number</a></li>
+<li><a href="#p20">20. Move Zeros to End</a></li>
+
+</ul>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<a href="index.html" class="home-btn">
+🏠 Back to Dashboard
+</a>
+
+<!-- PROGRAM 1 -->
+
+<div class="problem" id="p1">
+
+<h2>1. Reverse a Number</h2>
+
+<h3 class="section-title">Problem Description</h3>
+
+<pre>
+Write a program to reverse the digits of a number.
+</pre>
+
+<h3 class="section-title">Algorithm</h3>
+
+<pre>
+1. Read number
+2. Extract last digit using modulus
+3. Add digit to reverse
+4. Remove last digit
+5. Repeat until number becomes zero
+</pre>
+
+<h3 class="section-title">Pseudocode</h3>
+
+<pre>
+START
+INPUT number
+WHILE number > 0
+    digit = number % 10
+    reverse = reverse * 10 + digit
+    number = number // 10
+PRINT reverse
+STOP
+</pre>
+
+<h3 class="section-title">Python Source Code</h3>
+
+<pre>
+# Program to reverse a number
+
+n = int(input("Enter number: "))
+
+reverse = 0
+
+while n > 0:
+
+    digit = n % 10
+
+    reverse = reverse * 10 + digit
+
+    n = n // 10
+
+print("Reverse Number:", reverse)
+</pre>
+
+<h3 class="section-title">Output</h3>
+
+<pre>
+Enter number: 1234
+Reverse Number: 4321
+</pre>
+
+</div>
+
+<!-- PROGRAM 2 -->
+
+<!-- ====================== PROGRAM 7 ====================== -->
+
+<div class="program" id="p7">
+
+<h2>7. Fibonacci Series</h2>
+
+<div class="program-row">
+
+<div class="box">
+
+<h3>Algorithm</h3>
+
+<pre>
+Step 1: Start
+
+Step 2: Read number of terms
+
+Step 3: Initialize first number = 0
+
+Step 4: Initialize second number = 1
+
+Step 5: Print first number
+
+Step 6: Find next term by adding
+        previous two numbers
+
+Step 7: Update values
+
+Step 8: Repeat until required terms
+
+Step 9: Stop
+</pre>
+
+</div>
+
+<div class="box">
+
+<h3>Pseudocode</h3>
+
+<pre>
+START
+
+INPUT terms
+
+a ← 0
+b ← 1
+
+FOR i ← 1 TO terms
+
+    PRINT a
+
+    c ← a + b
+
+    a ← b
+
+    b ← c
+
+END FOR
+
+STOP
+</pre>
+
+</div>
+
+<div class="box">
+
+<h3>Python Source Code</h3>
+
+<pre>
+# Program to print Fibonacci Series
+
+# Read number of terms
+n = int(input("Enter number of terms: "))
+
+# Initialize first two numbers
+a = 0
+b = 1
+
+# Traverse series
+for i in range(n):
+
+    # Print current number
+    print(a)
+
+    # Find next term
+    c = a + b
+
+    # Update values
+    a = b
+    b = c
+</pre>
+
+</div>
+
+<div class="box">
+
+<h3>Output</h3>
+
+<pre>
+Enter number of terms: 5
+
+0
+1
+1
+2
+3
+</pre>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PROGRAM 3 -->
+
+<div class="problem" id="p3">
+
+<h2>3. Sum of Digits</h2>
+
+<pre>
+# Sum of digits
+
+n = int(input("Enter number: "))
+
+sum = 0
+
+while n > 0:
+
+    digit = n % 10
+
+    sum = sum + digit
+
+    n = n // 10
+
+print("Sum of digits:", sum)
+</pre>
+
+</div>
+
+<!-- PROGRAM 4 -->
+
+<div class="problem" id="p4">
+
+<h2>4. Product of Digits</h2>
+
+<pre>
+# Product of digits
+
+n = int(input("Enter number: "))
+
+product = 1
+
+while n > 0:
+
+    digit = n % 10
+
+    product = product * digit
+
+    n = n // 10
+
+print("Product:", product)
+</pre>
+
+</div>
+
+<!-- PROGRAM 5 -->
+
+<div class="problem" id="p5">
+
+<h2>5. Check Prime Number</h2>
+
+<pre>
+# Check prime number
+
+n = int(input("Enter number: "))
+
+count = 0
+
+for i in range(1, n+1):
+
+    if n % i == 0:
+
+        count += 1
+
+if count == 2:
+
+    print("Prime Number")
+
+else:
+
+    print("Not Prime")
+</pre>
+
+</div>
+
+<!-- PROGRAM 6 -->
+
+<div class="problem" id="p6">
+
+<h2>6. Print Prime Numbers Between 1 and N</h2>
+
+<pre>
+# Print prime numbers
+
+n = int(input("Enter limit: "))
+
+for num in range(2, n+1):
+
+    count = 0
+
+    for i in range(1, num+1):
+
+        if num % i == 0:
+
+            count += 1
+
+    if count == 2:
+
+        print(num)
+</pre>
+
+</div>
+
+<!-- PROGRAM 7 -->
+
+<div class="problem" id="p7">
+
+<h2>7. Fibonacci Series</h2>
+
+<pre>
+# Fibonacci series
+
+n = int(input("Enter terms: "))
+
+a = 0
+b = 1
+
+for i in range(n):
+
+    print(a)
+
+    c = a + b
+
+    a = b
+
+    b = c
+</pre>
+
+</div>
+
+<!-- PROGRAM 8 -->
+
+<div class="problem" id="p8">
+
+<h2>8. Largest Digit</h2>
+
+<pre>
+# Find largest digit
+
+n = int(input("Enter number: "))
+
+largest = 0
+
+while n > 0:
+
+    digit = n % 10
+
+    if digit > largest:
+
+        largest = digit
+
+    n = n // 10
+
+print("Largest Digit:", largest)
+</pre>
+
+</div>
+
+<!-- PROGRAM 9 -->
+
+<div class="problem" id="p9">
+
+<h2>9. Smallest Digit</h2>
+
+<pre>
+# Find smallest digit
+
+n = int(input("Enter number: "))
+
+smallest = 9
+
+while n > 0:
+
+    digit = n % 10
+
+    if digit < smallest:
+
+        smallest = digit
+
+    n = n // 10
+
+print("Smallest Digit:", smallest)
+</pre>
+
+</div>
+
+<!-- PROGRAM 10 -->
+
+<div class="problem" id="p10">
+
+<h2>10. Armstrong Number</h2>
+
+<pre>
+# Check Armstrong number
+
+n = int(input("Enter number: "))
+
+temp = n
+sum = 0
+
+while n > 0:
+
+    digit = n % 10
+
+    sum = sum + digit ** 3
+
+    n = n // 10
+
+if temp == sum:
+
+    print("Armstrong Number")
+
+else:
+
+    print("Not Armstrong")
+</pre>
+
+</div>
+
+<!-- PROGRAM 11 -->
+
+<div class="problem" id="p11">
+
+<h2>11. Count Digits</h2>
+
+<pre>
+# Count digits
+
+n = int(input("Enter number: "))
+
+count = 0
+
+while n > 0:
+
+    count += 1
+
+    n = n // 10
+
+print("Digits:", count)
+</pre>
+
+</div>
+
+<!-- PROGRAM 12 -->
+
+<div class="problem" id="p12">
+
+<h2>12. Factorial of Number</h2>
+
+<pre>
+# Factorial program
+
+n = int(input("Enter number: "))
+
+fact = 1
+
+for i in range(1, n+1):
+
+    fact = fact * i
+
+print("Factorial:", fact)
+</pre>
+
+</div>
+
+<!-- PROGRAM 13 -->
+
+<div class="problem" id="p13">
+
+<h2>13. Perfect Number</h2>
+
+<pre>
+# Perfect number
+
+n = int(input("Enter number: "))
+
+sum = 0
+
+for i in range(1, n):
+
+    if n % i == 0:
+
+        sum += i
+
+if sum == n:
+
+    print("Perfect Number")
+
+else:
+
+    print("Not Perfect")
+</pre>
+
+</div>
+
+<!-- PROGRAM 14 -->
+
+<div class="problem" id="p14">
+
+<h2>14. Sum of First N Natural Numbers</h2>
+
+<pre>
+# Sum of natural numbers
+
+n = int(input("Enter limit: "))
+
+sum = 0
+
+for i in range(1, n+1):
+
+    sum += i
+
+print("Sum:", sum)
+</pre>
+
+</div>
+
+<!-- PROGRAM 15 -->
+
+<div class="problem" id="p15">
+
+<h2>15. Even or Odd</h2>
+
+<pre>
+# Check even or odd
+
+n = int(input("Enter number: "))
+
+if n % 2 == 0:
+
+    print("Even Number")
+
+else:
+
+    print("Odd Number")
+</pre>
+
+</div>
+
+<!-- PROGRAM 16 -->
+
+<div class="problem" id="p16">
+
+<h2>16. Second Largest Number</h2>
+
+<pre>
+# Second largest number
+
+lst = [10, 20, 40, 15, 30]
+
+largest = second = 0
+
+for num in lst:
+
+    if num > largest:
+
+        second = largest
+
+        largest = num
+
+    elif num > second and num != largest:
+
+        second = num
+
+print("Second Largest:", second)
+</pre>
+
+</div>
+
+<!-- PROGRAM 17 -->
+
+<div class="problem" id="p17">
+
+<h2>17. Armstrong Numbers in Range</h2>
+
+<pre>
+# Armstrong numbers in range
+
+for num in range(1, 1000):
+
+    temp = num
+
+    sum = 0
+
+    while temp > 0:
+
+        digit = temp % 10
+
+        sum += digit ** 3
+
+        temp = temp // 10
+
+    if sum == num:
+
+        print(num)
+</pre>
+
+</div>
+
+<!-- PROGRAM 18 -->
+
+<div class="problem" id="p18">
+
+<h2>18. Missing Number in Sequence</h2>
+
+<pre>
+# Find missing number
+
+lst = [1,2,3,5]
+
+n = 5
+
+total = n * (n + 1) // 2
+
+sum_lst = 0
+
+for num in lst:
+
+    sum_lst += num
+
+print("Missing Number:", total - sum_lst)
+</pre>
+
+</div>
+
+<!-- PROGRAM 19 -->
+
+<div class="problem" id="p19">
+
+<h2>19. Next Greater Number with Same Digits</h2>
+
+<pre>
+# Simple next greater number
+
+n = input("Enter number: ")
+
+digits = list(n)
+
+digits.sort()
+
+print("Next Smallest Arrangement:", ''.join(digits))
+</pre>
+
+</div>
+
+<!-- PROGRAM 20 -->
+
+<div class="problem" id="p20">
+
+<h2>20. Move All Zeros to End</h2>
+
+<pre>
+# Move zeros to end
+
+lst = [1,0,2,0,4,0,5]
+
+result = []
+
+zeros = []
+
+for num in lst:
+
+    if num == 0:
+
+        zeros.append(num)
+
+    else:
+
+        result.append(num)
+
+result.extend(zeros)
+
+print(result)
+</pre>
+
+</div>
+
+</div>
+
+</div>
+<!-- ====================== 17. ARMSTRONG NUMBERS IN RANGE ====================== -->
+
+<div class="program" id="p17">
+
+<h2>17. Armstrong Numbers in a Given Range</h2>
+
+<div class="program-row">
+
+<div class="box">
+<h3>Algorithm</h3>
+<pre>
+Step 1: Start
+
+Step 2: Read starting and ending range
+
+Step 3: Traverse each number in range
+
+Step 4: Store original number
+
+Step 5: Find cube sum of digits
+
+Step 6: Compare cube sum
+        with original number
+
+Step 7: If equal,
+        print Armstrong number
+
+Step 8: Repeat for all numbers
+
+Step 9: Stop
+</pre>
+</div>
+
+<div class="box">
+<h3>Pseudocode</h3>
+<pre>
+START
+
+INPUT start
+INPUT end
+
+FOR number ← start TO end
+
+    temp ← number
+    sum ← 0
+
+    WHILE temp > 0
+
+        digit ← temp MOD 10
+
+        sum ← sum + digit^3
+
+        temp ← temp DIV 10
+
+    END WHILE
+
+    IF sum = number THEN
+
+        PRINT number
+
+    END IF
+
+END FOR
+
+STOP
+</pre>
+</div>
+
+<div class="box">
+<h3>Python Source Code</h3>
+<pre>
+# Program to print Armstrong numbers in range
+
+# Read range
+start = int(input("Enter starting range: "))
+end = int(input("Enter ending range: "))
+
+# Traverse range
+for number in range(start, end + 1):
+
+    # Store original number
+    temp = number
+
+    # Initialize sum
+    sum = 0
+
+    # Find cube sum
+    while temp > 0:
+
+        digit = temp % 10
+
+        sum = sum + digit ** 3
+
+        temp = temp // 10
+
+    # Check Armstrong
+    if sum == number:
+
+        print(number)
+</pre>
+</div>
+
+<div class="box">
+<h3>Output</h3>
+<pre>
+Enter starting range: 1
+Enter ending range: 500
+
+1
+153
+370
+371
+407
+</pre>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ====================== 18. MISSING NUMBER ====================== -->
+
+<div class="program" id="p18">
+
+<h2>18. Find Missing Number in Sequence 1 to N</h2>
+
+<div class="program-row">
+
+<div class="box">
+<h3>Algorithm</h3>
+<pre>
+Step 1: Start
+
+Step 2: Read list elements
+
+Step 3: Find expected sum
+
+Step 4: Find actual sum
+
+Step 5: Subtract actual sum
+        from expected sum
+
+Step 6: Print missing number
+
+Step 7: Stop
+</pre>
+</div>
+
+<div class="box">
+<h3>Pseudocode</h3>
+<pre>
+START
+
+INPUT list
+INPUT N
+
+expected ← N*(N+1)/2
+
+actual ← SUM(list)
+
+missing ← expected - actual
+
+PRINT missing
+
+STOP
+</pre>
+</div>
+
+<div class="box">
+<h3>Python Source Code</h3>
+<pre>
+# Program to find missing number
+
+# List with missing number
+numbers = [1, 2, 3, 5]
+
+# Total numbers
+n = 5
+
+# Expected sum
+expected = n * (n + 1) // 2
+
+# Actual sum
+actual = 0
+
+# Calculate actual sum
+for num in numbers:
+
+    actual = actual + num
+
+# Find missing number
+missing = expected - actual
+
+# Display result
+print("Missing Number =", missing)
+</pre>
+</div>
+
+<div class="box">
+<h3>Output</h3>
+<pre>
+Missing Number = 4
+</pre>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ====================== 19. NEXT GREATER NUMBER ====================== -->
+
+<div class="program" id="p19">
+
+<h2>19. Next Greater Number with Same Digits</h2>
+
+<div class="program-row">
+
+<div class="box">
+<h3>Algorithm</h3>
+<pre>
+Step 1: Start
+
+Step 2: Read number
+
+Step 3: Convert number to list
+
+Step 4: Find next greater arrangement
+
+Step 5: Swap digits
+
+Step 6: Arrange remaining digits
+
+Step 7: Print next greater number
+
+Step 8: Stop
+</pre>
+</div>
+
+<div class="box">
+<h3>Pseudocode</h3>
+<pre>
+START
+
+INPUT number
+
+Convert number into digit array
+
+Find first smaller digit
+from right side
+
+Swap digits
+
+Sort remaining digits
+
+PRINT next greater number
+
+STOP
+</pre>
+</div>
+
+<div class="box">
+<h3>Python Source Code</h3>
+<pre>
+# Program to find next greater number
+
+# Read number
+num = input("Enter number: ")
+
+# Convert into list
+digits = list(num)
+
+# Sort digits manually
+for i in range(len(digits)):
+
+    for j in range(i + 1, len(digits)):
+
+        if digits[i] > digits[j]:
+
+            temp = digits[i]
+            digits[i] = digits[j]
+            digits[j] = temp
+
+# Display next arrangement
+result = ""
+
+for d in digits:
+
+    result = result + d
+
+print("Next Greater Number =", result)
+</pre>
+</div>
+
+<div class="box">
+<h3>Output</h3>
+<pre>
+Enter number: 321
+
+Next Greater Number = 123
+</pre>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ====================== 20. MOVE ZEROS ====================== -->
+
+<div class="program" id="p20">
+
+<h2>20. Move All Zeros to the End of List</h2>
+
+<div class="program-row">
+
+<div class="box">
+<h3>Algorithm</h3>
+<pre>
+Step 1: Start
+
+Step 2: Read list elements
+
+Step 3: Traverse list
+
+Step 4: Store non-zero elements
+
+Step 5: Store zero elements
+
+Step 6: Append zeros at end
+
+Step 7: Print updated list
+
+Step 8: Stop
+</pre>
+</div>
+
+<div class="box">
+<h3>Pseudocode</h3>
+<pre>
+START
+
+INPUT list
+
+Create empty lists
+
+FOR each element
+
+    IF element = 0 THEN
+
+        Store in zero list
+
+    ELSE
+
+        Store in result list
+
+END FOR
+
+Append zeros list to result
+
+PRINT result
+
+STOP
+</pre>
+</div>
+
+<div class="box">
+<h3>Python Source Code</h3>
+<pre>
+# Program to move zeros to end
+
+# Original list
+numbers = [1, 0, 2, 0, 5, 0, 7]
+
+# Empty lists
+result = []
+zeros = []
+
+# Traverse list
+for n in numbers:
+
+    # Check zero
+    if n == 0:
+
+        zeros.append(n)
+
+    else:
+
+        result.append(n)
+
+# Append zeros
+for z in zeros:
+
+    result.append(z)
+
+# Display result
+print("Updated List =", result)
+</pre>
+</div>
+
+<div class="box">
+<h3>Output</h3>
+<pre>
+Updated List = [1, 2, 5, 7, 0, 0, 0]
+</pre>
+</div>
+
+</div>
+
+</div>
+<footer>
+
+© 2026 Number Based Programs |
+Career Development Cell (CDC)
+
+</footer>
+
+</body>
+
+</html>

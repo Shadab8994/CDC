@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM FAQ Interview Questions</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0f172a;
+}
+
+.faq{
+    background:#fff;
+    margin-bottom:15px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question{
+    background:#2563eb;
+    color:white;
+    padding:18px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.question:hover{
+    background:#1d4ed8;
+}
+
+.answer{
+    display:none;
+    padding:18px;
+    line-height:1.7;
+    color:#333;
+    border-top:1px solid #ddd;
+}
+
+code{
+    display:block;
+    background:#111827;
+    color:#22c55e;
+    padding:10px;
+    border-radius:6px;
+    margin-top:10px;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#e5e7eb;
+}
+
+@media(max-width:768px){
+    .question{
+        font-size:16px;
+    }
+}
+.topbar{
+    background:#0f172a;
+    padding:15px 20px;
+}
+
+.home-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+</div>
+<div class="container">
+<h1>DOM FAQ Interview Questions</h1>
+<div id="faq-container"></div>
+</div>
+
+<script>
+const faqs = [
+{
+q:"1. What is DOM?",
+a:"DOM stands for Document Object Model. It represents HTML document as a tree structure."
+},
+{
+q:"2. Why DOM is Used?",
+a:"DOM is used to dynamically access and modify webpage content using JavaScript."
+},
+{
+q:"3. What is DOM Tree?",
+a:`<code>
+HTML
+ ├── HEAD
+ └── BODY
+      ├── H1
+      ├── P
+      └── BUTTON
+</code>`
+},
+{
+q:"4. What are DOM Nodes?",
+a:"Every element, attribute, and text in HTML is called a node."
+},
+{
+q:"5. Difference between HTML and DOM",
+a:`
+<table>
+<tr><th>HTML</th><th>DOM</th></tr>
+<tr><td>Static structure</td><td>Dynamic representation</td></tr>
+<tr><td>Written in file</td><td>Created by browser</td></tr>
+</table>`
+},
+{
+q:"6. How to select elements in DOM?",
+a:`<code>
+document.getElementById("demo");
+document.getElementsByClassName("box");
+document.querySelector(".demo");
+</code>`
+},
+{
+q:"7. What is getElementById()?",
+a:`Selects element using ID.<code>document.getElementById('demo')</code>`
+},
+{
+q:"8. What is querySelector()?",
+a:`Selects first matching element.<code>document.querySelector('.box')</code>`
+},
+{
+q:"9. What is innerHTML?",
+a:`Used to get/set HTML content.<code>element.innerHTML = 'Hello';</code>`
+},
+{
+q:"10. What is textContent?",
+a:`Used to change text only.<code>element.textContent = 'Welcome';</code>`
+},
+{
+q:"11. Difference between innerHTML and textContent",
+a:`
+<table>
+<tr><th>innerHTML</th><th>textContent</th></tr>
+<tr><td>Handles HTML</td><td>Handles text only</td></tr>
+</table>`
+},
+{
+q:"12. How to change CSS using DOM?",
+a:`<code>
+document.getElementById('demo').style.color='red';
+</code>`
+},
+{
+q:"13. What is Event Handling?",
+a:"Responding to user actions such as clicks and key presses."
+},
+{
+q:"14. What is addEventListener()?",
+a:`Attaches event to element.<code>
+button.addEventListener('click', show);
+</code>`
+},
+{
+q:"15. Difference between onclick and addEventListener",
+a:`
+<table>
+<tr><th>onclick</th><th>addEventListener</th></tr>
+<tr><td>Single event</td><td>Multiple events</td></tr>
+</table>`
+},
+{
+q:"16. How to create element dynamically?",
+a:`<code>
+let p = document.createElement('p');
+</code>`
+},
+{
+q:"17. How to add element to webpage?",
+a:`<code>
+document.body.appendChild(p);
+</code>`
+},
+{
+q:"18. How to remove element?",
+a:`<code>
+element.remove();
+</code>`
+},
+{
+q:"19. What is BOM?",
+a:"BOM stands for Browser Object Model used to interact with browser window."
+},
+{
+q:"20. Difference between DOM and BOM",
+a:`
+<table>
+<tr><th>DOM</th><th>BOM</th></tr>
+<tr><td>Handles webpage</td><td>Handles browser</td></tr>
+</table>`
+},
+{
+q:"21. What is document object?",
+a:`Represents HTML page.<code>document.title</code>`
+},
+{
+q:"22. What is window object?",
+a:`Top-level browser object.<code>window.innerWidth</code>`
+},
+{
+q:"23. What is Form Validation?",
+a:`Checks user input before submission.<code>
+if(name==''){
+ alert('Enter Name');
+}
+</code>`
+},
+{
+q:"24. What is DOM Manipulation?",
+a:"Changing webpage content dynamically using JavaScript."
+},
+{
+q:"25. Commonly Used DOM Methods",
+a:`
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>getElementById()</td><td>Select by ID</td></tr>
+<tr><td>createElement()</td><td>Create element</td></tr>
+<tr><td>appendChild()</td><td>Add element</td></tr>
+</table>`
+},
+{
+q:"26. What is DOM Traversing?",
+a:"Moving between parent, child, and sibling elements."
+},
+{
+q:"27. What is DOMContentLoaded Event?",
+a:`Executes after HTML loads.<code>
+document.addEventListener('DOMContentLoaded', function(){
+ console.log('Loaded');
+});
+</code>`
+},
+{
+q:"28. Important DOM One-Liners",
+a:"DOM makes webpages interactive and dynamic using JavaScript."
+},
+{
+q:"29. One-Line Definition of DOM",
+a:"DOM is a programming interface that allows JavaScript to access and modify HTML documents dynamically."
+}
+];
+
+const container = document.getElementById('faq-container');
+
+faqs.forEach((faq) => {
+    const faqDiv = document.createElement('div');
+    faqDiv.classList.add('faq');
+
+    faqDiv.innerHTML = `
+        <div class="question">${faq.q}</div>
+        <div class="answer">${faq.a}</div>
+    `;
+
+    container.appendChild(faqDiv);
+});
+
+const questions = document.querySelectorAll('.question');
+
+questions.forEach((question) => {
+    question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+
+        if(answer.style.display === 'block'){
+            answer.style.display = 'none';
+        }
+        else{
+            answer.style.display = 'block';
+        }
+    });
+});
+</script>
+
+</body>
+</html>
