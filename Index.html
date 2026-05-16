@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training FAQs - Topic Wise</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:22px;
+    font-size:38px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.college-name{
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.portal-title{
+    font-size:38px;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:260px;
+    background:#17233c;
+}
+
+.sidebar h2{
+    color:white;
+    text-align:center;
+    padding:20px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.menu li a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:18px 20px;
+    transition:0.3s;
+    font-size:18px;
+}
+
+.menu li a:hover{
+    background:#2563eb;
+    padding-left:28px;
+}
+
+.content{
+    flex:1;
+    padding:25px;
+}
+
+.content h1{
+    color:#0f172a;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#444;
+    line-height:1.7;
+    margin-bottom:18px;
+}
+
+.card a{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    display:inline-block;
+    transition:0.3s;
+}
+
+.card a:hover{
+    background:#1d4ed8;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .portal-title{
+        font-size:28px;
+    }
+
+    .college-name{
+        font-size:16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="college-name">
+        Mother Theresa Institute of Engineering and Technology :: Palamaner
+    </div>
+
+    <div class="portal-title">
+        Training FAQs - Topic Wise
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>Topics</h2>
+
+        <ul class="menu">
+
+            <li><a href="Django Faq Interview Webpage.html">Django FAQs</a></li>
+
+            <li><a href="React Faq Interview Webpage.html">React FAQs</a></li>
+
+            <li><a href="Dom Faq Interview Webpage.html">DOM FAQs</a></li>
+
+            <li><a href="Event Handling Faq Interview Webpage.html">Event Handling FAQs</a></li>
+
+            <li><a href="Api Faq Interview Webpage.html">API FAQs</a></li>
+
+            <li><a href="Jwt Faq Interview Webpage.html">JWT FAQs</a></li>
+
+            <li><a href="Css Faq Interview Webpage.html">CSS FAQs</a></li>
+
+            <li><a href="Python Faq Interview Webpage.html">Python FAQs</a></li>
+
+            <li><a href="Flask Faq Interview Webpage.html">Flask FAQs</a></li>
+
+            <li><a href="HTMLFaq Interview Webpage.html">HTML FAQs</a></li>
+
+            <li><a href="Resume Building TIPs with Template.html">Resume Building</a></li>
+
+            <li><a href="Number Based Problems.html">Number Based Problems</a></li>
+
+            <li><a href="String Based Problems.html">String Based Problems</a></li>
+            
+            <li><a href="JAM Round Success Tips.html">Just A Minute (JAM)</a></li>
+            
+            <li><a href="English Skills Needed.html">English Skills Needed (JAM)</a></li>
+
+            <li>
+                <a href="#" onclick="closeWindow()">
+                    Exit
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="content">
+
+        <h1>Welcome to Training FAQ Portal</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Django FAQs</h3>
+                <p>
+                    Important Django interview questions with
+                    MVT architecture, ORM, migrations,
+                    admin panel, and project flow.
+                </p>
+                <a href="Django Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>React FAQs</h3>
+                <p>
+                    React interview questions including
+                    components, hooks, JSX, Virtual DOM,
+                    props, state, and routing.
+                </p>
+                <a href="React Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>DOM FAQs</h3>
+                <p>
+                    DOM concepts, DOM manipulation,
+                    events, query selectors, nodes,
+                    and traversal interview questions.
+                </p>
+                <a href="Dom Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Event Handling FAQs</h3>
+                <p>
+                    JavaScript event handling concepts
+                    including bubbling, capturing,
+                    addEventListener, and events.
+                </p>
+                <a href="Event Handling Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>API FAQs</h3>
+                <p>
+                    REST API concepts, CRUD operations,
+                    status codes, authentication,
+                    JSON, and API testing questions.
+                </p>
+                <a href="Api Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>JWT FAQs</h3>
+                <p>
+                    JWT authentication, token flow,
+                    payload, signature, bearer token,
+                    and security interview questions.
+                </p>
+                <a href="Jwt Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>CSS FAQs</h3>
+                <p>
+                    CSS selectors, flexbox, grid,
+                    box model, responsive design,
+                    and media query interview questions.
+                </p>
+                <a href="Css Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Python FAQs</h3>
+                <p>
+                    Important Python interview questions
+                    including variables, loops,
+                    functions, OOPs, exception handling,
+                    and file handling.
+                </p>
+                <a href="Python Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Flask FAQs</h3>
+                <p>
+                    Important Flask interview questions including
+                    routing, templates, request handling,
+                    Jinja2, REST APIs, and database integration.
+                </p>
+                <a href="Flask Faq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>HTML FAQs</h3>
+                <p>
+                    Important HTML interview questions including
+                    tags, forms, tables, semantic elements,
+                    multimedia, and webpage structure.
+                </p>
+                <a href="HTMLFaq Interview Webpage.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+
+                <h3>Resume Building</h3>
+
+                <p>
+                    Professional resume preparation topics including
+                    resume format, objectives, projects,
+                    technical skills, certifications,
+                    and interview tips.
+                </p>
+
+                <a href="Resume Building TIPs with Template.html">
+                    Open Resume Guide
+                </a>
+
+            </div>
+
+            <div class="card">
+                <h3>Number Based Problems</h3>
+                <p>
+                    Programming problems based on numbers including
+                    palindrome, Armstrong number,
+                    factorial, Fibonacci, prime numbers,
+                    and mathematical logic.
+                </p>
+                <a href="Number Based Problems.html">
+                    Open FAQs
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>String Based Problems</h3>
+                <p>
+                    Programming problems based on strings including
+                    palindrome strings, reverse string,
+                    vowel count, substring operations,
+                    and pattern matching.
+                </p>
+                <a href="String Based Programs Complete Html File.html">
+                    Open FAQs
+                </a>
+            </div>
+                    <div class="card">
+
+                    <h3>Just A Minute (JAM)</h3>
+
+                     <p>
+                         Complete JAM round preparation tips for placements
+                        including confidence building, communication skills,
+                        body language, common JAM topics,
+                        speaking structure, and success strategies.
+                    </p>
+
+                        <a href="JAM Round Success Tips.html">
+                            Open JAM Tips
+                         </a>
+
+                    </div>
+                    <div class="card">
+
+                        <h3>Group Discussion (GD)</h3>
+
+                        <p>
+                             Complete guide for Group Discussions including
+                                 GD importance, communication skills,
+                                 rules, student attitude, behavior,
+                                 leadership qualities, teamwork,
+                                    and placement success strategies.
+                        </p>
+
+                            <a href="Group Discussion Success Guide Webpage.html">
+                                            Open GD Guide
+                            </a>
+
+                    </div>
+                            <div class="card">
+
+                                <h3>English Assessment Tips</h3>
+
+                                 <p>
+                                    Complete guide to improve English communication,
+                                    grammar, vocabulary, reading comprehension,
+                                    spoken English, confidence, and placement
+                                    assessment success strategies.
+                                </p>
+
+                                    <a href="English Skills Needed.html">
+                                            Open English Assessment Guide
+                                    </a>
+
+                            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Training FAQs Portal |
+    Developed for Learning & Interview Preparation
+</footer>
+
+<script>
+
+function closeWindow(){
+
+    if(confirm('Are you sure you want to exit?')){
+
+        document.body.innerHTML = `
+
+            <div style="
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                background:#0f172a;
+                color:white;
+                font-size:40px;
+                font-family:Arial;
+                flex-direction:column;
+            ">
+
+                <h1>Thank You</h1>
+
+                <p style="
+                    margin-top:20px;
+                    font-size:22px;
+                    color:#cbd5e1;
+                ">
+                    Visit Again
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
